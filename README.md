@@ -70,10 +70,10 @@ To keep things crisp and interesting, we hidden this section. Do not toggle this
 - [x] Logcat leakage
 - [ ] Insecure storage (saved credit card numbers maybe)
 - [x] Exported activities
-- [ ] JWT token
+- [x] JWT token (hardcoded, guessable signing secret)
 - [x] Webview integration
 - [x] Deep links
-- [ ] IDOR
+- [x] IDOR (account statement endpoint)
 </details>
 
 ## Backend to-do
