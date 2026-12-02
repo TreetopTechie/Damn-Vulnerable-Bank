@@ -97,5 +97,6 @@ nav:
     - Sensitive Information Disclosure: exploits/exploit-2.md
     - Exported activities: exploits/exploit-3.md
     - Webview via deeplink: exploits/exploit-4.md
+    - Insecure container config: exploits/exploit-7.md
   - Contribute: contribution.md
   - Additional Resources: additional-resources.md
