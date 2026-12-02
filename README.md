@@ -52,7 +52,7 @@
 - [x] Delete beneficiary
 - [x] View beneficiary
 - [x] View transactions history
-- [ ] Download transactions history
+- [x] Download transactions history (CSV export)
 
 ## List of vulnerabilities in the application
 
@@ -68,7 +68,7 @@ To keep things crisp and interesting, we hidden this section. Do not toggle this
 - [x] Encrypt all requests and responses
 - [x] Hardcoded sensitive information
 - [x] Logcat leakage
-- [ ] Insecure storage (saved credit card numbers maybe)
+- [x] Insecure storage (transaction history exported to shared storage)
 - [x] Exported activities
 - [ ] JWT token
 - [x] Webview integration
