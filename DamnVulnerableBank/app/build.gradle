@@ -1,9 +1,26 @@
+// The former root build.gradle was folded in here so the project has a single
+// buildable module (:app). The plugin versions and repositories live below.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:4.2.2"
+        classpath 'com.google.gms:google-services:4.3.15'
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
 apply plugin: 'com.android.application'
 apply plugin: 'com.google.gms.google-services'
 
 android {
     compileSdkVersion 29
-    buildToolsVersion "29.0.3"
 
     defaultConfig {
         applicationId "com.app.damnvulnerablebank"
@@ -27,6 +44,11 @@ android {
         }
     }
     ndkVersion '21.0.6113669'
+
+    lintOptions {
+        // Lint errors in this intentionally-vulnerable demo app shouldn't fail `build`
+        abortOnError false
+    }
 }
 
 dependencies {
@@ -41,9 +63,20 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
     implementation 'androidx.cardview:cardview:1.0.0'
     implementation 'com.google.android.material:material:1.1.0'
-    implementation 'com.hanks:passcodeview:0.1.2'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-    implementation 'com.android.volley:volley:1.1.1'
+    implementation 'com.android.volley:volley:1.2.1'
 
 
+}
+
+// Android apps produce an APK, not a JAR. Endor Labs' call graph analysis looks for
+// a JAR in build/libs, so package the compiled debug classes there on `assemble`.
+afterEvaluate {
+    tasks.register('endorJar', Jar) {
+        dependsOn 'compileDebugJavaWithJavac'
+        from layout.buildDirectory.dir('intermediates/javac/debug/classes')
+        archiveBaseName = 'app'
+        destinationDirectory = layout.buildDirectory.dir('libs')
+    }
+    tasks.named('assemble').configure { finalizedBy 'endorJar' }
 }
