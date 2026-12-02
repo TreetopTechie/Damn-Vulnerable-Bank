@@ -1,0 +1,15 @@
+# Endor Labs scan profile for cloud scans.
+#
+# Dependency (SCA) scanning is disabled: the Android/Gradle build needs an Android SDK,
+# NDK and CMake/Ninja that the cloud scan runner doesn't provide, so Gradle package
+# discovery fails there. To re-enable it, remove ENDOR_SCAN_DEPENDENCIES below and the
+# excluded Gradle manifests, and provide the Android toolchain in the scan environment.
+kind: AutomatedScanParameters
+spec:
+  additional_environment_variables:
+    - ENDOR_SCAN_DEPENDENCIES=false
+  # Keep Gradle from being discovered as a package. Source code stays in scope for SAST.
+  excluded_paths:
+    - DamnVulnerableBank/settings.gradle
+    - DamnVulnerableBank/app/build.gradle
+  enable_sast_scan: true
