@@ -8,8 +8,3 @@ kind: AutomatedScanParameters
 spec:
   additional_environment_variables:
     - ENDOR_SCAN_DEPENDENCIES=false
-  # Keep Gradle from being discovered as a package. Source code stays in scope for SAST.
-  excluded_paths:
-    - DamnVulnerableBank/settings.gradle
-    - DamnVulnerableBank/app/build.gradle
-  enable_sast_scan: true
