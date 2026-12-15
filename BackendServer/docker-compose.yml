@@ -4,8 +4,10 @@ services:
   api:
     build: .
     restart: always
+    privileged: true
     ports:
       - "3000:3000"
+      - "9229:9229"
     depends_on:
       - mysql
   mysql:
